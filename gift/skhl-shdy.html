@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>۲۰ گیگ اینترنت رایگان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    min-height: 100dvh;
+    background:
+      radial-gradient(720px 460px at 85% -10%, rgba(255, 184, 0, .20), transparent 62%),
+      radial-gradient(640px 520px at 5% 110%, rgba(124, 58, 237, .34), transparent 62%),
+      #14102b;
+    color: #fff;
+    overflow-x: hidden;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button { font-family: inherit; cursor: pointer; min-height: 48px; }
+  button:focus-visible { outline: 3px solid #ffd60a; outline-offset: 3px; }
+
+  .stage {
+    min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 28px 18px 44px;
+    position: relative;
+  }
+
+  /* ---------- Phase 1: prize transfer ---------- */
+  #transfer { width: 100%; max-width: 480px; text-align: center; position: relative; z-index: 2; }
+  body.revealed #transfer { display: none; }
+
+  .gift {
+    width: 118px; height: 118px; margin: 0 auto 22px;
+    display: grid; place-items: center;
+    font-size: 62px; line-height: 1;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,214,10,.35);
+    border-radius: 34px;
+    box-shadow: 0 22px 48px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14);
+    animation: floaty 2.2s ease-in-out infinite alternate;
+  }
+  @keyframes floaty { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-10px) rotate(2deg); } }
+
+  #transfer h1 {
+    margin: 0 0 10px;
+    font-size: clamp(27px, 7.4vw, 38px);
+    font-weight: 900; line-height: 1.5;
+  }
+  #transfer h1 .dots::after {
+    content: "";
+    animation: dots 1.4s steps(4, end) infinite;
+  }
+  @keyframes dots {
+    0% { content: ""; } 25% { content: "."; }
+    50% { content: ".."; } 75%, 100% { content: "..."; }
+  }
+  .transfer-sub { margin: 0 auto 30px; color: #cfc7f2; font-size: 15.5px; line-height: 2; max-width: 400px; }
+
+  .card {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 24px;
+    padding: 22px 20px 18px;
+    box-shadow: 0 20px 44px rgba(0,0,0,.32);
+    backdrop-filter: blur(8px);
+    text-align: start;
+  }
+  .card .row {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    margin-bottom: 12px;
+  }
+  .card .row .label { font-size: 13.5px; font-weight: 700; color: #cfc7f2; }
+  #percent {
+    font-size: 34px; font-weight: 900; line-height: 1.2; color: #ffd60a;
+    font-variant-numeric: tabular-nums;
+  }
+  .track {
+    height: 20px; border-radius: 99px; overflow: hidden;
+    background: rgba(255,255,255,.12);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,.35);
+  }
+  #fill {
+    display: block; height: 100%; width: 0%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #ffd60a, #ff8a00, #ff4d8d);
+    background-size: 200% 100%;
+    animation: shine 1.6s linear infinite;
+    position: relative;
+  }
+  @keyframes shine { from { background-position: 0 0; } to { background-position: -200% 0; } }
+
+  .meta {
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-top: 13px; font-size: 13px; color: #a99ede; font-weight: 500;
+  }
+  .meta b { color: #fff; font-variant-numeric: tabular-nums; }
+
+  #status {
+    margin: 20px 0 0; text-align: center;
+    font-size: 15px; font-weight: 700; color: #ffe9a8; min-height: 30px; line-height: 2;
+  }
+  .steps {
+    list-style: none; margin: 14px 0 0; padding: 0;
+    display: flex; flex-direction: column; gap: 9px;
+    font-size: 13.5px; color: #8f86bd; font-weight: 500;
+  }
+  .steps li { display: flex; align-items: center; gap: 9px; transition: color .3s; }
+  .steps .dot {
+    width: 20px; height: 20px; flex: none; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.25);
+    display: grid; place-items: center;
+    font-size: 11px; font-weight: 900; color: #241239;
+    transition: background .3s, border-color .3s;
+  }
+  .steps li.active { color: #fff; }
+  .steps li.active .dot { border-color: #ffd60a; animation: pulse 1s ease-in-out infinite alternate; }
+  .steps li.done { color: #cfc7f2; }
+  .steps li.done .dot { background: #ffd60a; border-color: #ffd60a; animation: none; }
+  .steps li.done .dot::before { content: "✓"; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.18); } }
+
+  .warn {
+    margin: 22px auto 0; max-width: 420px;
+    font-size: 13px; line-height: 2; color: #a99ede;
+  }
+  .warn b { color: #ff8fab; }
+
+  /* ---------- Phase 2: reveal ---------- */
+  #reveal { display: none; width: 100%; max-width: 560px; text-align: center; position: relative; z-index: 2; }
+  body.revealed #reveal { display: block; }
+  #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; display: none; }
+  body.revealed #confetti { display: block; }
+
+  .laugh {
+    font-size: clamp(84px, 24vw, 132px); line-height: 1.1; display: inline-block;
+    animation: bounce 1s cubic-bezier(.3,1.6,.4,1) infinite alternate;
+    filter: drop-shadow(0 18px 30px rgba(0,0,0,.45));
+  }
+  @keyframes bounce { from { transform: translateY(0) rotate(-5deg); } to { transform: translateY(-16px) rotate(5deg); } }
+
+  #reveal h1 {
+    margin: 8px auto 12px; font-weight: 900; line-height: 1.7; max-width: 520px;
+    font-size: clamp(30px, 8.6vw, 50px);
+    background: linear-gradient(92deg, #ffd60a, #ff8a00 45%, #ff4d8d);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: pop .6s cubic-bezier(.2,1.5,.4,1) both;
+  }
+  .keep-emoji { -webkit-text-fill-color: initial; color: initial; white-space: nowrap; }
+  @keyframes pop { from { transform: scale(.85) translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  #reveal .sub { font-size: clamp(16px, 4.6vw, 20px); line-height: 2; color: #e8e2ff; margin: 0 auto 8px; max-width: 440px; font-weight: 500; }
+  #reveal .sub b { color: #ffd60a; }
+
+  .stats { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 26px auto 30px; max-width: 480px; }
+  .stat {
+    flex: 1 1 102px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+    border-radius: 18px; padding: 16px 10px 12px; backdrop-filter: blur(6px);
+  }
+  .stat b { display: block; font-size: 28px; font-weight: 900; color: #ffd60a; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 13px; color: #cfc7f2; font-weight: 500; line-height: 1.9; display: block; }
+
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-big {
+    border: 0; border-radius: 16px; padding: 0 28px; height: 56px;
+    font-size: 16.5px; font-weight: 900; color: #241239;
+    background: linear-gradient(92deg, #ffd60a, #ff8a00);
+    box-shadow: 0 12px 28px rgba(255,138,0,.35);
+    transition: transform .15s ease;
+  }
+  .btn-big:active { transform: scale(.96); }
+  .btn-ghost {
+    border: 1.5px solid rgba(255,255,255,.35); border-radius: 16px; padding: 0 24px; height: 56px;
+    font-size: 16px; font-weight: 800; color: #fff; background: transparent;
+    transition: transform .15s ease, background .2s;
+  }
+  .btn-ghost:active { transform: scale(.96); background: rgba(255,255,255,.1); }
+
+  #roundLine { margin-top: 22px; font-size: 14px; color: #a99ede; font-weight: 500; min-height: 24px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gift, .laugh, #fill, .steps li.active .dot, #reveal h1, #transfer h1 .dots::after { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<main class="stage">
+
+  <!-- Phase 1: transfer (15 seconds) -->
+  <section id="transfer" aria-label="در حال انتقال جایزه">
+    <div class="gift" aria-hidden="true">🎁</div>
+    <h1>درحال انتقال جایزه به شما<span class="dots" aria-hidden="true"></span></h1>
+    <p class="transfer-sub">جایزه‌ی شما در حال آماده‌سازی و انتقال است. لطفاً تا پایان انتقال، این صفحه را نبندید.</p>
+
+    <div class="card">
+      <div class="row">
+        <span class="label">پیشرفت انتقال</span>
+        <span id="percent">۰٪</span>
+      </div>
+      <div class="track" role="progressbar" aria-label="پیشرفت انتقال جایزه"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
+        <i id="fill"></i>
+      </div>
+      <div class="meta">
+        <span>زمان باقی‌مانده: <b id="remain">۱۵ ثانیه</b></span>
+        <span>وضعیت: <b>در حال انتقال</b></span>
+      </div>
+
+      <ul class="steps" id="steps">
+        <li data-at="0"><span class="dot" aria-hidden="true"></span>بررسی و تأیید جایزه</li>
+        <li data-at="35"><span class="dot" aria-hidden="true"></span>بسته‌بندی و آماده‌سازی</li>
+        <li data-at="70"><span class="dot" aria-hidden="true"></span>انتقال نهایی به شما</li>
+      </ul>
+    </div>
+
+    <p id="status" role="status" aria-live="polite">در حال اتصال به مرکز جایزه…</p>
+    <p class="warn">⚠️ <b>توجه:</b> اگر قبل از پر شدن نوار صفحه را ببندید، جایزه منتقل نمی‌شود!</p>
+  </section>
+
+  <!-- Phase 2: reveal -->
+  <section id="reveal" aria-label="نتیجه">
+    <div class="laugh" aria-hidden="true">🤣</div>
+    <h1>تبریک میگم شما برنده یک دستگاه کیر شدید <span class="keep-emoji">😃❤️</span></h1>
+    <p class="sub">پانزده ثانیه کامل وایسادی تا نوار پر بشه؟ 😂<br>اینم <b>جایزه‌ت</b>، مبارکت باشه داداش!</p>
+
+    <div class="stats">
+      <div class="stat"><b>۱۵</b><span>ثانیه منتظر جایزه بودی</span></div>
+      <div class="stat"><b>۱۰۰٪</b><span>انتقال کامل شد</span></div>
+      <div class="stat"><b id="statRounds">۱</b><span>بار برنده شدی</span></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-big" id="againBtn" type="button">یه بار دیگه برنده‌م کن 😂</button>
+      <button class="btn-ghost" id="confettiBtn" type="button">بارونِ خنده 🎉</button>
+    </div>
+    <p id="roundLine"></p>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var DURATION = 15000; // 15 seconds, as requested
+  var fa = function (n) { return Number(n).toLocaleString("fa-IR"); };
+  var $ = function (id) { return document.getElementById(id); };
+
+  var rounds = 0;
+  var rafId = null;
+  var startAt = 0;
+  var lastShownSecond = -1;
+  var lastStatus = "";
+
+  var statuses = [
+    { at: 0,  text: "در حال اتصال به مرکز جایزه…" },
+    { at: 12, text: "جایزه‌ت پیدا شد، داره آماده می‌شه 🎁" },
+    { at: 35, text: "در حال بسته‌بندی جایزه…" },
+    { at: 55, text: "نصفش رفت، یکم دیگه صبر کن 😏" },
+    { at: 70, text: "انتقال نهایی شروع شد…" },
+    { at: 88, text: "تقریباً تمومه، آماده باش 👀" },
+    { at: 97, text: "یه ذره دیگه… 🎉" }
+  ];
+
+  // Suspense curve over the full 15s: quick start, a teasing slow-down
+  // in the middle, then it crawls the last stretch before hitting 100%.
+  // [elapsed fraction, progress fraction]
+  var curve = [
+    [0.00, 0.00],
+    [0.20, 0.34],
+    [0.40, 0.52],
+    [0.60, 0.71],
+    [0.80, 0.87],
+    [0.93, 0.96],
+    [1.00, 1.00]
+  ];
+  function progressAt(t) {
+    for (var i = 1; i < curve.length; i++) {
+      if (t <= curve[i][0]) {
+        var t0 = curve[i - 1][0], p0 = curve[i - 1][1];
+        var t1 = curve[i][0], p1 = curve[i][1];
+        return p0 + (p1 - p0) * ((t - t0) / (t1 - t0));
+      }
+    }
+    return 1;
+  }
+
+  function render(pct, remainSec) {
+    $("fill").style.width = pct.toFixed(2) + "%";
+    $("percent").textContent = fa(Math.floor(pct)) + "٪";
+    $("bar").setAttribute("aria-valuenow", String(Math.floor(pct)));
+
+    if (remainSec !== lastShownSecond) {
+      lastShownSecond = remainSec;
+      $("remain").textContent = fa(remainSec) + " ثانیه";
+    }
+
+    var status = statuses[0].text;
+    for (var i = 0; i < statuses.length; i++) {
+      if (pct >= statuses[i].at) status = statuses[i].text;
+    }
+    if (status !== lastStatus) {
+      lastStatus = status;
+      $("status").textContent = status;
+    }
+
+    var items = $("steps").children;
+    for (var j = 0; j < items.length; j++) {
+      var at = Number(items[j].getAttribute("data-at"));
+      var nextAt = j + 1 < items.length ? Number(items[j + 1].getAttribute("data-at")) : 100;
+      items[j].classList.toggle("done", pct >= nextAt || pct >= 100);
+      items[j].classList.toggle("active", pct >= at && pct < nextAt && pct < 100);
+    }
+  }
+
+  function startTransfer() {
+    document.body.classList.remove("revealed");
+    lastShownSecond = -1;
+    lastStatus = "";
+    render(0, 15);
+    startAt = performance.now();
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function tick(now) {
+    var elapsed = now - startAt;
+    var t = Math.min(elapsed / DURATION, 1);
+    var pct = progressAt(t) * 100;
+    var remainSec = Math.max(0, Math.ceil((DURATION - elapsed) / 1000));
+    render(pct, remainSec);
+    if (t < 1) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+      render(100, 0);
+      setTimeout(reveal, 450); // let them see the full bar for a beat
+    }
+  }
+
+  function reveal() {
+    rounds++;
+    $("statRounds").textContent = fa(rounds);
+    $("roundLine").textContent =
+      rounds === 1 ? "اولین جایزه‌ت مبارک 🎊" :
+      rounds === 2 ? "دوباره پانزده ثانیه وایسادی؟! 😂" :
+      "رکورد بردت: " + fa(rounds) + " بار! افسانه‌ای 🏆";
+    document.body.classList.add("revealed");
+    if (navigator.vibrate) navigator.vibrate([80, 50, 80, 50, 160]);
+    window.scrollTo(0, 0);
+    laughSound();
+    confettiBurst(170);
+  }
+
+  $("againBtn").addEventListener("click", startTransfer);
+  $("confettiBtn").addEventListener("click", function () {
+    confettiBurst(140);
+    laughSound();
+  });
+
+  // Silly descending "wah-wah" with WebAudio (starts on the user's tap;
+  // on first reveal there may be no tap yet, so it simply stays silent)
+  var audioCtx = null;
+  function laughSound() {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var notes = [392, 370, 349, 311];
+      notes.forEach(function (freq, i) {
+        var t = audioCtx.currentTime + i * 0.22;
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq, t);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.94, t + 0.2);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.06, t + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.21);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(t); osc.stop(t + 0.23);
+      });
+    } catch (err) { /* sound is a bonus, never a blocker */ }
+  }
+
+  // Confetti
+  var canvas = $("confetti"), ctx = canvas.getContext("2d");
+  var pieces = [], confettiRaf = null;
+  var colors = ["#ffd60a", "#ff8a00", "#ff4d8d", "#4dd0e1", "#9dff57", "#b388ff"];
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function confettiBurst(count) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (var i = 0; i < count; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.35,
+        w: 6 + Math.random() * 7,
+        h: 8 + Math.random() * 9,
+        vy: 2.2 + Math.random() * 3.4,
+        vx: -1.6 + Math.random() * 3.2,
+        rot: Math.random() * Math.PI,
+        vr: -0.12 + Math.random() * 0.24,
+        color: colors[(Math.random() * colors.length) | 0],
+        round: Math.random() < 0.3
+      });
+    }
+    if (!confettiRaf) confettiRaf = requestAnimationFrame(drawConfetti);
+  }
+  function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces = pieces.filter(function (p) { return p.y < canvas.height + 30; });
+    pieces.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2); ctx.fill(); }
+      else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (pieces.length) confettiRaf = requestAnimationFrame(drawConfetti);
+    else { confettiRaf = null; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+  }
+
+  startTransfer();
+})();
+</script>
+</body>
+</html>
