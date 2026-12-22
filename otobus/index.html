@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتوبوس من | موقعیت زنده اتوبوس روی نقشه</title>
+<meta name="description" content="اپلیکیشن اتوبوس من: مسافر موقعیت زنده اتوبوس خط خودش را روی نقشه می‌بیند و الکی منتظر نمی‌ماند. راننده با شماره خط، موقعیت زنده اتوبوس را به اشتراک می‌گذارد.">
+<meta name="keywords" content="اتوبوس من, موقعیت اتوبوس, ردیابی اتوبوس, اتوبوس زنده, شماره خط اتوبوس, اپلیکیشن اتوبوس, مکان اتوبوس روی نقشه">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://az2285247788-cpu.github.io/otobus/">
+<link rel="icon" type="image/png" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="اتوبوس من">
+<meta property="og:title" content="اتوبوس من | موقعیت زنده اتوبوس روی نقشه">
+<meta property="og:description" content="مسافر موقعیت زنده اتوبوس خط خودش را روی نقشه می‌بیند و الکی منتظر نمی‌ماند.">
+<meta property="og:url" content="https://az2285247788-cpu.github.io/otobus/">
+<meta property="og:image" content="https://az2285247788-cpu.github.io/otobus/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b1f1a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "اتوبوس من",
+  "alternateName": "My Bus",
+  "operatingSystem": "Android",
+  "applicationCategory": "TravelApplication",
+  "inLanguage": "fa",
+  "url": "https://az2285247788-cpu.github.io/otobus/",
+  "description": "مسافر موقعیت زنده اتوبوس خط خودش را روی نقشه می‌بیند و الکی منتظر نمی‌ماند. راننده با شماره خط، موقعیت زنده اتوبوس را به اشتراک می‌گذارد.",
+  "author": [
+    {"@type": "Person", "name": "علیرضا کاظمی طاحونه‌"},
+    {"@type": "Person", "name": "مریم حسین پور"}
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "200000",
+    "priceCurrency": "IRR",
+    "description": "هزینه ورود اول: ۲۰ هزار تومان، پرداخت داخل کافه‌بازار و مایکت"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "اتوبوس من چیست؟", "acceptedAnswer": {"@type": "Answer", "text": "اتوبوس من یک اپلیکیشن اندرویدی است که مسافر در آن موقعیت زنده اتوبوس خط خودش را روی نقشه می‌بیند."}},
+    {"@type": "Question", "name": "اتوبوس من چطور کار می‌کند؟", "acceptedAnswer": {"@type": "Answer", "text": "راننده شماره خطش را وارد می‌کند و موقعیت زنده اتوبوس روی نقشه نشان داده می‌شود. مسافر اتوبوس‌های آنلاین را با شماره خط روی نقشه می‌بیند."}},
+    {"@type": "Question", "name": "هزینه اتوبوس من چقدر است؟", "acceptedAnswer": {"@type": "Answer", "text": "ورود اول ۲۰ هزار تومان است و پرداخت داخل کافه‌بازار و مایکت انجام می‌شود."}},
+    {"@type": "Question", "name": "موقعیت مسافر کجا می‌رود؟", "acceptedAnswer": {"@type": "Answer", "text": "موقعیت مسافر فقط روی گوشی خود مسافر می‌ماند و برای هیچ‌کس فرستاده نمی‌شود."}}
+  ]
+}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Tahoma, "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(1200px 600px at 50% -100px, #14532d 0%, #0b1f1a 55%, #071410 100%);
+    color: #f5f1e3; line-height: 1.9; min-height: 100vh;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+  header { text-align: center; padding: 24px 0 8px; }
+  header img { width: 160px; height: 160px; border-radius: 36px; box-shadow: 0 18px 50px rgba(0,0,0,.55); }
+  h1 { font-size: 3rem; margin: 18px 0 4px; color: #ffd23f; }
+  .subtitle { font-size: 1.25rem; color: #e8e2cc; }
+  .tagline { color: #b9c4b5; margin-top: 6px; }
+  section { margin-top: 40px; }
+  h2 { color: #ffd23f; font-size: 1.5rem; margin-bottom: 14px; }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 620px) { .cards { grid-template-columns: 1fr 1fr; } }
+  .card {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,210,63,.25);
+    border-radius: 18px; padding: 20px;
+  }
+  .card h3 { color: #ffd23f; margin-bottom: 6px; font-size: 1.15rem; }
+  .download { text-align: center; }
+  .btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 16px; }
+  .btn {
+    display: inline-block; min-width: 200px; padding: 14px 22px; border-radius: 14px;
+    background: #1c2b25; color: #cfd8c9; border: 1px dashed rgba(255,210,63,.5);
+    font-size: 1.05rem; text-decoration: none; cursor: default;
+  }
+  .btn b { color: #ffd23f; display: block; font-size: 1.15rem; }
+  .price { margin-top: 16px; color: #e8e2cc; }
+  .price b { color: #ffd23f; }
+  details {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 14px; padding: 14px 18px; margin-bottom: 10px;
+  }
+  summary { cursor: pointer; font-weight: bold; color: #ffd23f; }
+  details p { margin-top: 8px; color: #e8e2cc; }
+  footer { text-align: center; margin-top: 48px; color: #b9c4b5; }
+  footer .creators { color: #e8e2cc; font-size: 1.05rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon.png" alt="آیکون اپلیکیشن اتوبوس من: نقشه ایران با اتوبوس زرد و پین قرمز" width="160" height="160">
+    <h1>اتوبوس من</h1>
+    <p class="subtitle">موقعیت زنده اتوبوس روی نقشه</p>
+    <p class="tagline">دیگه الکی سر ایستگاه منتظر نمون؛ ببین اتوبوست کجاست، بعد راه بیفت.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="how">
+      <h2 id="how">اتوبوس من چطور کار می‌کند؟</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>🚌 مسافر هستم</h3>
+          <p>اتوبوس‌های آنلاین را با شماره خطشان روی نقشه می‌بینی و می‌دانی اتوبوس خط تو کجاست و چقدر دیگر می‌رسد؛ پس الکی منتظر نمی‌مانی.</p>
+        </article>
+        <article class="card">
+          <h3>🧑‍✈️ راننده هستم</h3>
+          <p>شماره خطت را وارد می‌کنی و موقعیت زنده اتوبوس با همان شماره خط روی نقشه نشان داده می‌شود تا مسافرها پیدایت کنند.</p>
+        </article>
+        <article class="card">
+          <h3>🔒 حریم خصوصی مسافر</h3>
+          <p>موقعیت مسافر فقط روی گوشی خود مسافر می‌ماند و برای راننده یا مسافرهای دیگر فرستاده نمی‌شود.</p>
+        </article>
+        <article class="card">
+          <h3>📍 فقط شماره خط</h3>
+          <p>روی نقشه فقط شماره خط اتوبوس دیده می‌شود، نه اسم راننده.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="download" aria-labelledby="dl">
+      <h2 id="dl">دانلود اتوبوس من</h2>
+      <p>اپلیکیشن اتوبوس من به‌زودی در کافه‌بازار و مایکت منتشر می‌شود.</p>
+      <div class="btns">
+        <!-- TODO: لینک واقعی کافه‌بازار را اینجا بگذار و این دکمه را به <a> تبدیل کن -->
+        <span class="btn" aria-disabled="true"><b>کافه‌بازار</b>به‌زودی</span>
+        <!-- TODO: لینک واقعی مایکت را اینجا بگذار و این دکمه را به <a> تبدیل کن -->
+        <span class="btn" aria-disabled="true"><b>مایکت</b>به‌زودی</span>
+      </div>
+      <p class="price">هزینه ورود اول: <b>۲۰ هزار تومان</b> — پرداخت داخل کافه‌بازار و مایکت انجام می‌شود.</p>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">پرسش‌های متداول</h2>
+      <details>
+        <summary>اتوبوس من چیست؟</summary>
+        <p>اتوبوس من یک اپلیکیشن اندرویدی است که مسافر در آن موقعیت زنده اتوبوس خط خودش را روی نقشه می‌بیند و الکی سر ایستگاه منتظر نمی‌ماند.</p>
+      </details>
+      <details>
+        <summary>اتوبوس من چطور کار می‌کند؟</summary>
+        <p>راننده شماره خطش را وارد می‌کند و موقعیت زنده اتوبوس با همان شماره خط روی نقشه نشان داده می‌شود. مسافر اتوبوس‌های آنلاین را روی نقشه می‌بیند.</p>
+      </details>
+      <details>
+        <summary>هزینه‌اش چقدر است؟</summary>
+        <p>ورود اول ۲۰ هزار تومان است و پرداخت داخل کافه‌بازار و مایکت انجام می‌شود.</p>
+      </details>
+      <details>
+        <summary>موقعیت مسافر کجا می‌رود؟</summary>
+        <p>موقعیت مسافر فقط روی گوشی خود مسافر می‌ماند و برای هیچ‌کس فرستاده نمی‌شود؛ هر مسافر فقط موقعیت خودش و اتوبوس‌ها را می‌بیند.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p class="creators">سازندگان: علیرضا کاظمی طاحونه‌، مریم حسین پور</p>
+    <p>اتوبوس من — موقعیت زنده اتوبوس روی نقشه</p>
+  </footer>
+</div>
+</body>
+</html>
