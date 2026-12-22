@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>پاشو ۲۰ ثانیه با خانوادت وقت بگذرون</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body { height: 100%; overscroll-behavior: none; }
+      body {
+        margin: 0;
+        font-family: "Vazirmatn", system-ui, sans-serif;
+        color: #fff7e8;
+        background:
+          radial-gradient(560px 380px at 85% -5%, rgba(255, 170, 60, .32), transparent 65%),
+          radial-gradient(520px 420px at 5% 105%, rgba(255, 84, 112, .26), transparent 65%),
+          linear-gradient(165deg, #1b1035 0%, #2a1245 52%, #160b2b 100%);
+        overflow: hidden;
+        position: fixed;
+        inset: 0;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+
+      .stars { position: fixed; inset: 0; pointer-events: none; }
+      .stars i {
+        position: absolute; width: 5px; height: 5px; border-radius: 50%;
+        background: #ffd98a; opacity: .55; animation: twinkle 2.6s ease-in-out infinite;
+      }
+      @keyframes twinkle { 0%,100% { opacity: .15; transform: scale(.7);} 50% { opacity: .8; transform: scale(1.25);} }
+
+      .heart-float {
+        position: fixed; bottom: -40px; pointer-events: none; opacity: 0;
+        animation: floatUp linear infinite;
+      }
+      @keyframes floatUp {
+        0% { transform: translateY(0) rotate(-6deg); opacity: 0; }
+        12% { opacity: .75; }
+        88% { opacity: .6; }
+        100% { transform: translateY(-112vh) rotate(10deg); opacity: 0; }
+      }
+
+      main {
+        position: relative; z-index: 2; height: 100%;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; padding: 24px 22px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        gap: 6px;
+      }
+      main.shake { animation: shake .38s ease; }
+      @keyframes shake {
+        0%,100% { transform: translateX(0); }
+        20% { transform: translateX(-9px) rotate(-.6deg); }
+        45% { transform: translateX(8px) rotate(.6deg); }
+        70% { transform: translateX(-5px); }
+      }
+
+      .lock-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22);
+        padding: 7px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #ffe3ae;
+        backdrop-filter: blur(6px);
+      }
+      .lock-badge svg { width: 16px; height: 16px; }
+
+      h1 {
+        margin: 14px 0 2px; font-size: clamp(30px, 8.4vw, 54px); font-weight: 900; line-height: 1.45;
+        text-shadow: 0 4px 30px rgba(0,0,0,.45);
+      }
+      h1 .num { color: #ffb84d; }
+      .sub { margin: 0; font-size: clamp(15px, 4.2vw, 19px); color: #e8dcff; font-weight: 400; line-height: 1.9; }
+
+      .ring-wrap { position: relative; width: min(62vw, 270px); aspect-ratio: 1; margin: 18px 0 4px; }
+      .ring-wrap svg.ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+      .ring-bg { fill: rgba(255,255,255,.05); stroke: rgba(255,255,255,.14); stroke-width: 11; }
+      .ring-fg {
+        fill: none; stroke: url(#grad); stroke-width: 11; stroke-linecap: round;
+        filter: drop-shadow(0 0 10px rgba(255,150,60,.55));
+      }
+      .ring-center {
+        position: absolute; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 0;
+      }
+      .house { width: 52px; height: auto; margin-bottom: 2px; animation: bob 2.4s ease-in-out infinite; }
+      @keyframes bob { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-5px);} }
+      #count {
+        font-size: clamp(64px, 19vw, 92px); font-weight: 900; line-height: 1.05; color: #fff;
+        font-variant-numeric: tabular-nums; text-shadow: 0 6px 34px rgba(255,140,50,.45);
+      }
+      #count.pop { animation: pop .32s ease; }
+      @keyframes pop { 0% { transform: scale(1.22);} 100% { transform: scale(1);} }
+      .sec-label { font-size: 16px; color: #ffd98a; font-weight: 700; margin-top: -2px; }
+
+      #msg {
+        min-height: 34px; margin: 12px 0 0; font-size: clamp(17px, 4.8vw, 22px);
+        font-weight: 700; color: #ffe9c4; line-height: 1.8;
+      }
+      #attempts { margin: 2px 0 0; font-size: 14px; color: #c9b8ec; min-height: 24px; }
+
+      .bar { width: min(78vw, 340px); height: 10px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; margin-top: 14px; }
+      #barFill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #ff5470, #ffb84d); transition: width .1s linear; }
+
+      #again {
+        display: none; margin-top: 20px; border: 0; cursor: pointer;
+        font-family: inherit; font-size: 18px; font-weight: 900; color: #2a1245;
+        background: linear-gradient(135deg, #ffd98a, #ffb84d);
+        padding: 14px 34px; border-radius: 999px; min-height: 52px;
+        box-shadow: 0 10px 30px rgba(255,160,60,.4);
+      }
+      #again:active { transform: scale(.96); }
+      body.done #again { display: inline-block; }
+      body.done .lock-badge { color: #b9f6c9; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .stars i, .heart-float, .house { animation: none; }
+        main.shake, #count.pop { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+
+    <main id="stage">
+      <span class="lock-badge" id="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="10" rx="2.5" fill="currentColor" stroke="none"></rect>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+        </svg>
+        <span id="badgeText">گوشیت قفل شد!</span>
+      </span>
+
+      <h1>پاشو <span class="num">۲۰ ثانیه</span><br />با خانوادت وقت بگذرون</h1>
+      <p class="sub">تاچ و دکمه برگشت کار نمی‌کنن؛ بری بیرون تایمر از اول شروع می‌شه 😈</p>
+
+      <div class="ring-wrap" role="timer" aria-label="تایمر ۲۰ ثانیه‌ای">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff5470"></stop>
+              <stop offset="100%" stop-color="#ffb84d"></stop>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="100" cy="100" r="88"></circle>
+          <circle class="ring-fg" id="ringFg" cx="100" cy="100" r="88"></circle>
+        </svg>
+        <div class="ring-center">
+          <svg class="house" viewBox="0 0 100 84" aria-hidden="true">
+            <path d="M50 4 L96 42 L86 42 L86 80 L14 80 L14 42 L4 42 Z" fill="#ffb84d"></path>
+            <path d="M50 4 L96 42 L86 42 L50 14 L14 42 L4 42 Z" fill="#ff8a3d"></path>
+            <path d="M50 66 C38 55 32 48 32 41.5 C32 35.5 36.5 32 41.5 32 C45 32 48.5 34 50 37 C51.5 34 55 32 58.5 32 C63.5 32 68 35.5 68 41.5 C68 48 62 55 50 66 Z" fill="#ff5470"></path>
+          </svg>
+          <div id="count">۲۰</div>
+          <div class="sec-label">ثانیه مونده</div>
+        </div>
+      </div>
+
+      <p id="msg">گوشی رو بذار کنار، برو پیش خانواده‌ات ❤️</p>
+      <p id="attempts"></p>
+
+      <div class="bar" aria-hidden="true"><div id="barFill"></div></div>
+
+      <button id="again" type="button">یه بار دیگه قفلم کن 🔒</button>
+    </main>
+
+    <script>
+      (function () {
+        var TOTAL = 20; // seconds
+        var FA = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+        function fa(n) { return String(n).replace(/[0-9]/g, function (d) { return FA[+d]; }); }
+
+        var countEl = document.getElementById("count");
+        var msgEl = document.getElementById("msg");
+        var attemptsEl = document.getElementById("attempts");
+        var ring = document.getElementById("ringFg");
+        var bar = document.getElementById("barFill");
+        var stage = document.getElementById("stage");
+        var badgeText = document.getElementById("badgeText");
+        var againBtn = document.getElementById("again");
+        var CIRC = 2 * Math.PI * 88;
+        ring.style.strokeDasharray = CIRC;
+        ring.style.strokeDashoffset = CIRC;
+
+        // decorative stars + floating hearts
+        var stars = document.getElementById("stars");
+        for (var i = 0; i < 42; i++) {
+          var s = document.createElement("i");
+          s.style.left = Math.random() * 100 + "%";
+          s.style.top = Math.random() * 100 + "%";
+          s.style.animationDelay = (Math.random() * 2.6) + "s";
+          stars.appendChild(s);
+        }
+        var heartSVG = '<svg viewBox="0 0 24 24" width="SIZE" height="SIZE"><path d="M12 21 C5 15.5 2 11.8 2 8.2 C2 5.2 4.3 3 7.2 3 C9.2 3 11 4.1 12 5.8 C13 4.1 14.8 3 16.8 3 C19.7 3 22 5.2 22 8.2 C22 11.8 19 15.5 12 21 Z" fill="COLOR"/></svg>';
+        var colors = ["#ff5470", "#ffb84d", "#ff8fab", "#ffd98a"];
+        for (var h = 0; h < 12; h++) {
+          var el = document.createElement("div");
+          el.className = "heart-float";
+          var size = 14 + Math.round(Math.random() * 20);
+          el.innerHTML = heartSVG.replace(/SIZE/g, size).replace("COLOR", colors[h % colors.length]);
+          el.style.left = (Math.random() * 94) + "%";
+          el.style.animationDuration = (7 + Math.random() * 7) + "s";
+          el.style.animationDelay = (Math.random() * 8) + "s";
+          document.body.appendChild(el);
+        }
+
+        var msgs = [
+          "گوشی رو بذار کنار، برو پیش خانواده‌ات ❤️",
+          "جدی می‌گم، پاشو برو 😌",
+          "یه لبخند به مامان بزن 😊",
+          "از بابا بپرس امروز چطور بود؟",
+          "یه چایی بریز واسه همه ☕",
+          "بغلشون کن، همین الان 🤗",
+          "دیدی؟ سخت نبود که!",
+          "یه خاطره تعریف کن واسشون",
+          "هنوز اینجایی؟ برو دیگه 😂",
+          "گوشی فرار نمی‌کنه، خیالت راحت",
+          "نصفش رفت، آفرین 💪",
+          "آفرین، داری طاقت میاری 💪",
+          "خانواده‌ات مهم‌ترن یا گوشی؟ ❤️",
+          "یه کم دیگه مونده…",
+          "نزدیک شدیم…",
+          "پنج ثانیه دیگه…",
+          "چهار…",
+          "سه…",
+          "دو…",
+          "یک…",
+          "تموم شد! آزادییی 🎉"
+        ];
+        var taunts = [
+          "تاچ کار نمی‌کنه داداش 😂",
+          "فرار نداری! صبر کن 😌",
+          "هرچی بزنی فایده نداره 😏",
+          "برو پیش خانواده‌ات، اینجا خبری نیست ❤️",
+          "بازم زدی؟ تایمر هنوز سر جاشه ⏳"
+        ];
+
+        var locked = false;
+        var attempts = 0;
+        var startAt = 0;
+        var timer = null;
+        var lastShown = -1;
+        var wakeLock = null;
+        var fled = false;
+
+        // Fullscreen hides the browser bars, so there is no visible way out.
+        // Browsers only allow it after a tap, so every escape tap triggers it.
+        function goFullscreen() {
+          try {
+            var el = document.documentElement;
+            if (!document.fullscreenElement && el.requestFullscreen) {
+              var p = el.requestFullscreen({ navigationUI: "hide" });
+              if (p && p.catch) p.catch(function () {});
+            }
+            if (screen.orientation && screen.orientation.lock) {
+              var q = screen.orientation.lock("portrait");
+              if (q && q.catch) q.catch(function () {});
+            }
+          } catch (e) {}
+        }
+
+        // Back-button trap, two layers:
+        // 1) a fragment entry: pressing back changes the hash, we set it
+        //    straight back, which pushes a fresh entry;
+        // 2) a stack of pushState entries the back button just eats.
+        // Chrome skips history entries added before the user has ever
+        // touched the page, so the first tap re-arms the stack — after
+        // that, back can never leave while locked.
+        var TRAP_HASH = "#locked";
+        var activationArmed = false;
+        var lastEscapeAt = 0;
+        function armHash() {
+          try {
+            if (location.hash !== TRAP_HASH) location.hash = TRAP_HASH;
+          } catch (e) {}
+        }
+        function trapHistory(n) {
+          armHash();
+          try {
+            for (var i = 0; i < n; i++) history.pushState(null, "", location.href);
+          } catch (e) {}
+        }
+        function armWithActivation() {
+          if (activationArmed) return;
+          activationArmed = true;
+          trapHistory(5);
+        }
+
+        function keepAwake() {
+          try {
+            if (navigator.wakeLock && navigator.wakeLock.request) {
+              navigator.wakeLock.request("screen").then(function (wl) { wakeLock = wl; }).catch(function () {});
+            }
+          } catch (e) {}
+        }
+
+        function start() {
+          locked = true;
+          attempts = 0;
+          fled = false;
+          lastShown = -1;
+          attemptsEl.textContent = "";
+          document.body.classList.remove("done");
+          badgeText.textContent = "گوشیت قفل شد!";
+          msgEl.textContent = msgs[0];
+          startAt = Date.now();
+          keepAwake();
+          trapHistory(5);
+          goFullscreen();
+          if (timer) clearInterval(timer);
+          timer = setInterval(tick, 50);
+          tick();
+        }
+
+        function tick() {
+          var elapsed = (Date.now() - startAt) / 1000;
+          var remain = Math.max(0, TOTAL - elapsed);
+          var shown = Math.ceil(remain);
+          if (shown !== lastShown) {
+            lastShown = shown;
+            countEl.textContent = fa(shown);
+            countEl.classList.remove("pop");
+            void countEl.offsetWidth;
+            countEl.classList.add("pop");
+            var idx = Math.min(msgs.length - 1, TOTAL - shown);
+            if (locked && attempts === 0) msgEl.textContent = msgs[idx];
+            if (navigator.vibrate && shown > 0 && shown <= 3) navigator.vibrate(40);
+          }
+          var frac = Math.min(1, elapsed / TOTAL);
+          ring.style.strokeDashoffset = CIRC * (1 - frac);
+          bar.style.width = (frac * 100) + "%";
+          if (remain <= 0) finish();
+        }
+
+        function finish() {
+          clearInterval(timer);
+          locked = false;
+          countEl.textContent = "۰";
+          msgEl.textContent = "آفرین! ۲۰ ثانیه با خانواده‌ات بودی 🎉 حالا آزادی";
+          badgeText.textContent = "قفل باز شد!";
+          document.body.classList.add("done");
+          if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
+          if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; }
+          try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+          try {
+            if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+            if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+          } catch (e) {}
+        }
+
+        function blocked(e, countIt, interaction, customMsg) {
+          if (!locked) return;
+          if (e && e.preventDefault) e.preventDefault();
+          if (e && e.stopPropagation) e.stopPropagation();
+          if (!countIt) return;
+          goFullscreen();
+          // Re-arm the back trap: a real tap gives the page user
+          // activation, which makes the history stack stick; a back
+          // press just replaces the entry it popped.
+          if (interaction) armWithActivation(); else trapHistory(1);
+          var now = Date.now();
+          if (now - lastEscapeAt < 350) return; // popstate+hashchange pair
+          lastEscapeAt = now;
+          attempts++;
+          msgEl.textContent = customMsg || taunts[Math.min(taunts.length - 1, attempts - 1)];
+          attemptsEl.textContent = "تلاش برای فرار: " + fa(attempts) + " بار 😂";
+          stage.classList.remove("shake");
+          void stage.offsetWidth;
+          stage.classList.add("shake");
+          if (navigator.vibrate) navigator.vibrate(30);
+        }
+
+        // Lock touch / mouse / scroll / zoom / keys while the timer runs.
+        ["touchstart", "touchmove", "touchend", "mousedown", "click", "dblclick",
+         "contextmenu", "wheel", "gesturestart", "gesturechange", "selectstart", "dragstart"
+        ].forEach(function (type) {
+          document.addEventListener(type, function (e) {
+            if (!locked) return;
+            var isTap = type === "touchstart" || type === "mousedown";
+            blocked(e, isTap, isTap);
+          }, { passive: false, capture: true });
+        });
+        document.addEventListener("keydown", function (e) {
+          if (locked) { e.preventDefault(); blocked(null, true, true); }
+        }, true);
+
+        // Trap the back button while locked: every back press lands
+        // here and gets pushed straight back into the page.
+        window.addEventListener("popstate", function () {
+          if (locked) blocked(null, true, false, "دکمه برگشت کار نمی‌کنه 😂");
+        });
+        window.addEventListener("hashchange", function () {
+          if (locked && location.hash !== TRAP_HASH) {
+            blocked(null, true, false, "دکمه برگشت کار نمی‌کنه 😂");
+          }
+        });
+
+        // Closing the tab / refreshing / navigating away pops the browser's
+        // "leave site?" confirmation while locked.
+        window.addEventListener("beforeunload", function (e) {
+          if (!locked) return;
+          e.preventDefault();
+          e.returnValue = "";
+          return "";
+        });
+
+        // Sneaking off to another app or tab doesn't help: coming back
+        // restarts the timer from the top.
+        document.addEventListener("visibilitychange", function () {
+          if (!locked) return;
+          if (document.hidden) {
+            fled = true;
+            return;
+          }
+          if (!fled) return;
+          fled = false;
+          startAt = Date.now();
+          lastShown = -1;
+          attempts++;
+          msgEl.textContent = "برگشتی؟ 😂 تایمر از اول شروع شد!";
+          attemptsEl.textContent = "تلاش برای فرار: " + fa(attempts) + " بار 😂";
+          stage.classList.remove("shake");
+          void stage.offsetWidth;
+          stage.classList.add("shake");
+          if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+          trapHistory(3);
+          keepAwake();
+          tick();
+        });
+
+        // If they manage to leave fullscreen, the next tap puts them back in.
+        document.addEventListener("fullscreenchange", function () {
+          if (locked && !document.fullscreenElement) {
+            goFullscreen();
+            msgEl.textContent = "تمام‌صفحه رو بستی؟ بازم راه فرار نداری 😏";
+          }
+        });
+
+        againBtn.addEventListener("click", function () {
+          if (!locked) start();
+        });
+
+        start();
+      })();
+    </script>
+  </body>
+</html>
