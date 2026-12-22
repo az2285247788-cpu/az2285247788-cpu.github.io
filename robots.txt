@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://az2285247788-cpu.github.io/sitemap.xml
