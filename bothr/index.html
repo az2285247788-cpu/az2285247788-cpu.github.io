@@ -85,10 +85,11 @@ function render(){
  $("service").innerHTML=services.length?services.map(s=>`<option value="${s.serviceId}" ${s.serviceId===b.serviceId?'selected':''}>${s.projectName} / ${s.serviceName}</option>`).join(""):`<option value="${b.serviceId||''}">${b.serviceName||"سرویس پیش‌فرض"}</option>`;
  save();
 }
+async function fetchT(url,opt={},ms=12000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{return await fetch(url,{...opt,signal:c.signal})}finally{clearTimeout(t)}}
 async function check(){
  const b=bot(); if(!b)return; msg("دارم بررسی می‌کنم...");
  try{
-  const r=await fetch("https://webapi.highrise.game/users/"+encodeURIComponent(b.name));
+  const r=await fetchT("https://webapi.highrise.game/users/"+encodeURIComponent(b.name));
   if(!r.ok) throw new Error("پیدا نشد");
   const d=await r.json(), u=d.user||d;
   const room=u.active_room||u.activeRoom||null;
@@ -96,15 +97,16 @@ async function check(){
   b.online=!!room && (Date.now()-last<180000);
   b.roomName=room?(room.display_name||room.name||"").replace(/<[^>]*>/g,"").trim():null;
   msg(b.online?`✅ @${b.name} آنلاینه`:`⚪ @${b.name} آفلاینه`);
- }catch(e){msg("نشد داداش، اینترنت رو چک کن و دوباره بزن.")}
+ }catch(e){msg(navigator.onLine?"⚠️ مرورگر اجازه خوندن وضعیت از هایرایز رو نداد (محدودیت خود سایت‌هاست، اینترنتت نیست). از پنل داخل Muse استفاده کن.":"📴 اینترنت گوشی قطعه داداش.")}
  render();
 }
 async function gql(query,variables){
  const token=localStorage.getItem("bothr_token");
  if(!token) throw new Error("اول توکن Railway رو وصل کن.");
  let r;
- try{r=await fetch("https://backboard.railway.com/graphql/v2",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({query,variables})});}
- catch(e){throw new Error("به Railway وصل نشد؛ اینترنت رو چک کن و دوباره تلاش کن.");}
+ try{r=await fetchT("https://backboard.railway.com/graphql/v2",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({query,variables})},15000);}
+ catch(e){throw new Error(navigator.onLine?"Railway اجازه اجرای مستقیم از این لینک رو نمی‌ده (محدودیت امنیتی خود Railway ـه، اینترنتت نیست). دستورها رو از پنل Bot HR داخل Muse بزن؛ اونجا مستقیم و سریع اجرا می‌شن.":"اینترنت گوشی قطعه داداش.");}
+ if(r.status===401||r.status===403) throw new Error("توکن Railway قبول نشد؛ یه توکن جدید بساز و دوباره وصل کن.");
  const d=await r.json().catch(()=>({}));
  if(d.errors?.length) throw new Error(d.errors[0].message||"خطای Railway");
  return d.data;
