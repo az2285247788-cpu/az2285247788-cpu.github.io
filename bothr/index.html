@@ -1,4 +1,163 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bot HR</title>
-<style>body{font-family:sans-serif;background:#111827;color:#fff;text-align:center;padding:40px 20px}a{display:inline-block;background:#facc15;color:#111827;padding:16px 28px;border-radius:14px;font-weight:bold;text-decoration:none;font-size:18px}</style></head>
-<body><h1>🤖 Bot HR</h1><p>اپ کنترل ربات هایرایز</p><a href="BotHR.apk" download>دانلود و نصب Bot HR</a>
-<p>اگه گوشی هشدار داد، «نصب کن» رو بزن.</p></body></html>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bot HR</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#0b1220;color:#fff}
+.wrap{max-width:720px;margin:auto;padding:20px 14px 40px}h1{text-align:center;margin:14px 0 4px}.sub{text-align:center;color:#9fb3c8;margin-bottom:18px}
+.card{background:#162033;border:1px solid #263650;border-radius:18px;padding:16px;margin:14px 0}
+.bots{display:flex;gap:10px;flex-wrap:wrap}.bot{flex:1;min-width:140px;border:0;border-radius:999px;padding:14px;background:#22314a;color:#fff;font-size:17px;cursor:pointer}
+.bot.sel{background:#38bdf8;color:#06202e;font-weight:bold}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#94a3b8;margin-left:6px}.on{background:#22c55e}.off{background:#64748b}
+.big{text-align:center;font-size:34px;font-weight:bold;direction:ltr}.status{text-align:center;font-size:20px;margin:8px}
+.room{text-align:center;font-size:21px;line-height:1.8}.btn{width:100%;border:0;border-radius:14px;padding:15px;margin:7px 0;background:#38bdf8;color:#06202e;font-size:17px;font-weight:bold;cursor:pointer}
+.btn:disabled{opacity:.55}.green{background:#22c55e}.red{background:#f87171}.gray{background:#334155;color:#fff}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #334155;background:#0f1a2c;color:#fff;font-size:16px;margin:7px 0}
+.msg{white-space:pre-wrap;line-height:1.9;color:#fde68a;text-align:center;min-height:28px}.small{color:#9fb3c8;line-height:1.9}
+a{color:#38bdf8}.row{display:flex;gap:10px}.row>*{flex:1}
+</style>
+</head>
+<body><div class="wrap">
+<h1>🤖 Bot HR</h1><div class="sub">کنترل ربات هایرایز</div>
+
+<div class="card"><h2>ربات رو انتخاب کن</h2><div id="bots" class="bots"></div></div>
+
+<div class="card">
+<div id="name" class="big">@CJ.AZ.6</div>
+<div id="status" class="status">وضعیت نامشخصه</div>
+<div class="room">🏠 الان توی این رومه:<br><b id="room">اسم رومش هنوز مشخص نشده</b></div>
+<button class="btn" id="check">🔎 بررسی کن توی کدوم رومه</button>
+<div class="row"><button class="btn green" id="on">⚡ روشن کن</button><button class="btn red" id="off">خاموش کن</button></div>
+<input id="roomInput" placeholder="لینک روم یا آیدی روم رو اینجا بچسبون">
+<button class="btn" id="move">🚀 ببرش این روم</button>
+<div id="msg" class="msg"></div>
+</div>
+
+<div class="card"><h2>⚡ اجرای مستقیم و سریع</h2>
+<p class="small" id="tokenState">هنوز توکن Railway وصل نشده.</p>
+<input id="token" type="password" placeholder="توکن Railway رو اینجا بچسبون" autocomplete="off">
+<button class="btn" id="connect">⚡ وصل کن</button>
+<button class="btn gray" id="disconnect">قطع اتصال Railway</button>
+<p class="small">توکن فقط روی همین گوشی/مرورگر ذخیره می‌شه و به هیچ‌کس نشون داده نمی‌شه. توی چت نفرستش.<br>
+<a href="https://railway.com/account/tokens" target="_blank" rel="noopener">صفحه توکن‌های Railway</a></p>
+<label class="small">سرویس هاست این ربات:</label>
+<select id="service"><option value="">اول توکن رو وصل کن</option></select>
+</div>
+
+<div class="card"><h2>➕ اضافه کردن ربات</h2>
+<input id="newBot" placeholder="آیدی ربات، مثل CJ.AZ.2">
+<button class="btn" id="add">➕ اضافه کن</button>
+<button class="btn gray" id="del">🗑 حذف ربات انتخاب‌شده از پنل</button>
+</div>
+
+<div class="card"><h2>📖 آموزش اپ</h2>
+<p class="small">۱. از بالا رباتت رو انتخاب کن؛ همه دکمه‌ها روی همون ربات کار می‌کنن.<br>
+۲. «روشن کن» ربات رو آنلاین می‌کنه و «خاموش کن» آفلاینش می‌کنه.<br>
+۳. برای جابه‌جایی، لینک روم هایرایز رو بچسبون و «ببرش این روم» رو بزن.<br>
+۴. اول توکن Railway رو یک بار وصل کن تا دستورها مستقیم اجرا بشن.</p></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const PROJECT="5f20411c-8e62-401f-ad41-3dae5132c71c", ENV="9c183dca-52b7-4b05-aca8-28845f71614b";
+const DEFAULTS=[
+ {name:"CJ.AZ.6",serviceId:"2689d362-4a20-4d7c-ba39-711a2db4b584",projectId:PROJECT,environmentId:ENV,serviceName:"worker"},
+ {name:"CJ.AZ.5",serviceId:"242998a1-11f2-4c86-ac7c-0c555237f3de",projectId:PROJECT,environmentId:ENV,serviceName:"cj-az-5"}];
+let bots=JSON.parse(localStorage.getItem("bothr_bots")||"null")||DEFAULTS;
+let sel=localStorage.getItem("bothr_sel")||"CJ.AZ.6";
+let services=JSON.parse(localStorage.getItem("bothr_services")||"[]");
+const save=()=>{localStorage.setItem("bothr_bots",JSON.stringify(bots));localStorage.setItem("bothr_sel",sel)};
+const bot=()=>bots.find(b=>b.name===sel)||bots[0];
+const msg=t=>$("msg").textContent=t||"";
+const cleanToken=t=>{const m=String(t||"").match(/rlwy_[A-Za-z0-9_-]+/);return m?m[0]:String(t||"").trim().replace(/^["']|["']$/g,"")};
+
+function render(){
+ if(!bots.find(b=>b.name===sel)) sel=bots[0]?.name;
+ $("bots").innerHTML=bots.map(b=>`<button class="bot ${b.name===sel?'sel':''}" data-n="${b.name}"><span class="dot ${b.online===true?'on':b.online===false?'off':''}"></span>@${b.name}<br><small>${b.roomName||""}</small></button>`).join("");
+ document.querySelectorAll(".bot").forEach(x=>x.onclick=()=>{sel=x.dataset.n;save();render();check()});
+ const b=bot(); if(!b)return;
+ $("name").textContent="@"+b.name;
+ $("status").textContent=b.online===true?"✅ آنلاینه":b.online===false?"⚪ آفلاینه":"وضعیت نامشخصه";
+ $("room").textContent=b.roomName||"اسم رومش هنوز مشخص نشده";
+ const has=!!localStorage.getItem("bothr_token");
+ $("tokenState").textContent=has?"✅ توکن Railway وصله. دستورها مستقیم اجرا می‌شن.":"هنوز توکن Railway وصل نشده.";
+ $("service").innerHTML=services.length?services.map(s=>`<option value="${s.serviceId}" ${s.serviceId===b.serviceId?'selected':''}>${s.projectName} / ${s.serviceName}</option>`).join(""):`<option value="${b.serviceId||''}">${b.serviceName||"سرویس پیش‌فرض"}</option>`;
+ save();
+}
+async function check(){
+ const b=bot(); if(!b)return; msg("دارم بررسی می‌کنم...");
+ try{
+  const r=await fetch("https://webapi.highrise.game/users/"+encodeURIComponent(b.name));
+  if(!r.ok) throw new Error("پیدا نشد");
+  const d=await r.json(), u=d.user||d;
+  const room=u.active_room||u.activeRoom||null;
+  const last=u.last_online_in?new Date(u.last_online_in).getTime():0;
+  b.online=!!room && (Date.now()-last<180000);
+  b.roomName=room?(room.display_name||room.name||"").replace(/<[^>]*>/g,"").trim():null;
+  msg(b.online?`✅ @${b.name} آنلاینه`:`⚪ @${b.name} آفلاینه`);
+ }catch(e){msg("نشد داداش، اینترنت رو چک کن و دوباره بزن.")}
+ render();
+}
+async function gql(query,variables){
+ const token=localStorage.getItem("bothr_token");
+ if(!token) throw new Error("اول توکن Railway رو وصل کن.");
+ let r;
+ try{r=await fetch("https://backboard.railway.com/graphql/v2",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({query,variables})});}
+ catch(e){throw new Error("به Railway وصل نشد؛ اینترنت رو چک کن و دوباره تلاش کن.");}
+ const d=await r.json().catch(()=>({}));
+ if(d.errors?.length) throw new Error(d.errors[0].message||"خطای Railway");
+ return d.data;
+}
+const edges=x=>(x?.edges||[]).map(e=>e.node);
+async function discover(){
+ services=[];
+ try{
+  const d=await gql("query{apiToken{workspaces{id name}}}");
+  for(const w of d.apiToken?.workspaces||[]){
+   const p=await gql("query($id:String!){projects(workspaceId:$id){edges{node{id name services{edges{node{id name}}} environments{edges{node{id name}}}}}}}",{id:w.id});
+   for(const pr of edges(p.projects)) for(const s of edges(pr.services))
+    services.push({projectId:pr.id,projectName:pr.name,serviceId:s.id,serviceName:s.name,environmentId:edges(pr.environments)[0]?.id||ENV});
+  }
+ }catch(e){
+  const p=await gql("query{projects{edges{node{id name services{edges{node{id name}}} environments{edges{node{id name}}}}}}}");
+  for(const pr of edges(p.projects)) for(const s of edges(pr.services))
+   services.push({projectId:pr.id,projectName:pr.name,serviceId:s.id,serviceName:s.name,environmentId:edges(pr.environments)[0]?.id||ENV});
+ }
+ localStorage.setItem("bothr_services",JSON.stringify(services));
+ // auto-map known bots
+ for(const b of bots){const s=services.find(x=>x.serviceId===b.serviceId)||services.find(x=>(b.name==="CJ.AZ.5"&&x.serviceName==="cj-az-5")||(b.name==="CJ.AZ.6"&&x.serviceName==="worker")); if(s)Object.assign(b,s);}
+ save(); return services;
+}
+$("connect").onclick=async()=>{
+ const t=cleanToken($("token").value); if(!t){msg("اول توکن رو بچسبون داداش.");return;}
+ localStorage.setItem("bothr_token",t); msg("دارم به Railway وصل می‌شم...");
+ try{const s=await discover(); $("token").value=""; msg(`✅ به Railway وصل شد، ${s.length} سرویس پیدا شد.`);}
+ catch(e){localStorage.removeItem("bothr_token"); msg("❌ "+e.message);}
+ render();
+};
+$("disconnect").onclick=()=>{if(confirm("اتصال Railway قطع بشه؟")){localStorage.removeItem("bothr_token");services=[];localStorage.removeItem("bothr_services");msg("اتصال Railway قطع شد.");render();}};
+$("service").onchange=()=>{const s=services.find(x=>x.serviceId===$("service").value); if(s)Object.assign(bot(),s); render();};
+async function busy(btn,fn){btn.disabled=true;try{await fn()}catch(e){msg("❌ "+e.message)}btn.disabled=false;render();}
+$("check").onclick=check;
+$("on").onclick=e=>busy(e.target,async()=>{const b=bot();msg("دارم روشنش می‌کنم...");await gql("mutation($s:String!,$e:String!){serviceInstanceDeployV2(serviceId:$s,environmentId:$e)}",{s:b.serviceId,e:b.environmentId||ENV});msg("✅ دستور روشن شدن رفت، چند لحظه صبر کن.");setTimeout(check,8000);});
+$("off").onclick=e=>busy(e.target,async()=>{const b=bot();msg("دارم خاموشش می‌کنم...");
+ const d=await gql("query($input:DeploymentListInput!){deployments(first:5,input:$input){edges{node{id status}}}}",{input:{projectId:b.projectId||PROJECT,environmentId:b.environmentId||ENV,serviceId:b.serviceId}});
+ const dep=edges(d.deployments).find(x=>["SUCCESS","ACTIVE","DEPLOYING","BUILDING"].includes(x.status))||edges(d.deployments)[0];
+ if(!dep)throw new Error("ربات الان روشن نیست.");
+ await gql("mutation($id:String!){deploymentStop(id:$id)}",{id:dep.id});msg("✅ دستور خاموش شدن رفت.");setTimeout(check,5000);});
+$("move").onclick=e=>busy(e.target,async()=>{const b=bot();const v=$("roomInput").value.trim();
+ const m=v.match(/ownedRoomId=([A-Za-z0-9_-]+)/)||v.match(/^([A-Za-z0-9_-]{16,})$/);
+ if(!m)throw new Error("لینک روم رو درست بچسبون داداش.");
+ msg("دارم می‌برمش اون روم...");
+ await gql("mutation($input:VariableUpsertInput!){variableUpsert(input:$input)}",{input:{projectId:b.projectId||PROJECT,environmentId:b.environmentId||ENV,serviceId:b.serviceId,name:"HIGHRISE_ROOM_ID",value:m[1]}});
+ await gql("mutation($s:String!,$e:String!){serviceInstanceDeployV2(serviceId:$s,environmentId:$e)}",{s:b.serviceId,e:b.environmentId||ENV});
+ msg("✅ ربات داره میره اون روم، چند لحظه صبر کن.");setTimeout(check,10000);});
+$("add").onclick=()=>{const n=$("newBot").value.trim().replace(/^@/,"");if(!n)return;
+ if(bots.find(b=>b.name.toLowerCase()===n.toLowerCase())){msg("این ربات از قبل هست.");return;}
+ bots.push({name:n,projectId:PROJECT,environmentId:ENV});sel=n;$("newBot").value="";render();check();};
+$("del").onclick=()=>{if(bots.length<2){msg("حداقل یه ربات باید بمونه.");return;}
+ if(confirm("این ربات از پنل حذف بشه؟")){bots=bots.filter(b=>b.name!==sel);sel=bots[0].name;render();check();}};
+render();check();setInterval(check,30000);
+</script>
+</body></html>
